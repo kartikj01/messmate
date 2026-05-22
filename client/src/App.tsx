@@ -1,0 +1,31 @@
+import { RouterProvider } from 'react-router-dom';
+import { Toaster } from 'react-hot-toast';
+import { AuthProvider } from '@/context/AuthContext';
+import { ThemeProvider } from '@/context/ThemeContext';
+import { SocketProvider } from '@/context/SocketContext';
+import { router } from '@/routes';
+
+function App() {
+  return (
+    <ThemeProvider>
+      <AuthProvider>
+        <SocketProvider>
+          <RouterProvider router={router} />
+          <Toaster
+            position="top-right"
+            toastOptions={{
+              duration: 3000,
+              style: {
+                borderRadius: '12px',
+                padding: '12px 16px',
+                fontSize: '14px',
+              },
+            }}
+          />
+        </SocketProvider>
+      </AuthProvider>
+    </ThemeProvider>
+  );
+}
+
+export default App;
