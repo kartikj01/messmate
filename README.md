@@ -1,226 +1,32 @@
-# 🍛 MessMate — Hostel Food Review Platform
+# 🍽️ MessMate — Hostel Food Management Platform
 
-A production-ready, full-stack MERN application for hostel students to rate meals, track hygiene, report complaints, and vote on weekly menus. Built with modern scalable architecture and clean industry-level coding practices.
+A full-stack **MERN** application for hostel students to rate meals, file complaints, vote on menus, and track hygiene — with a powerful admin dashboard.
 
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
-![React](https://img.shields.io/badge/React-61DAFB?style=flat-square&logo=react&logoColor=black)
-![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white)
-![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=flat-square&logo=mongodb&logoColor=white)
-![Socket.IO](https://img.shields.io/badge/Socket.IO-010101?style=flat-square&logo=socketdotio&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
+![MessMate](https://img.shields.io/badge/Stack-MERN-green?style=for-the-badge)
+![TypeScript](https://img.shields.io/badge/TypeScript-blue?style=for-the-badge&logo=typescript)
+![License](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)
 
 ---
 
 ## ✨ Features
 
-### 🍽️ Daily Food Reviews
-- Rate breakfast, lunch, dinner (1–5 stars)
-- Written reviews with optional photo URLs
-- Real-time review feed via Socket.IO
-- One review per student per meal per day
+### 👨‍🎓 Student
+- ⭐ **Rate Meals** — Review breakfast, lunch & dinner with star ratings
+- 📢 **File Complaints** — Submit and upvote complaints by category
+- 🗳️ **Vote on Menu** — Thumbs up/down on weekly dishes
+- 🧼 **Rate Hygiene** — Submit daily hygiene scores (1–10)
+- 🌙 **Dark / Light Mode** — Theme toggle
 
-### 🧹 Hygiene Score
-- Rate hygiene out of 10
-- Color-coded badges (Red <5, Yellow 5–7, Green >7)
-- Weekly trend chart with Recharts
-- Real-time score updates
+### 🔧 Admin
+- 📊 **Dashboard** — Live stats: avg rating, hygiene score, open complaints
+- 📋 **Complaint Management** — Update status: Pending → In Review → Resolved
+- 🍛 **Menu Management** — Add & remove weekly menu items per meal/day
+- 🔒 **Role-based Access** — Students cannot access admin pages
 
-### 📢 Complaint Management
-- Category-based complaints with descriptions
-- Upvote system for popular issues
-- Status tracking: Pending → In Review → Resolved
-- Admin complaint management dashboard
-
-### 📋 Weekly Menu Voting
-- Vote thumbs up/down on menu items
-- Students' Choice badge for top items
-- Saturday voting deadline countdown
-- Live vote updates
-
-### 🔐 Authentication
-- JWT in httpOnly cookies
-- Google OAuth (Passport.js)
-- Role-based access (Student/Admin)
-- Protected routes
-
-### 🌙 Dark Mode
-- Full dark mode support
-- Theme toggle with localStorage persistence
-- System preference detection
-
----
-
-## 🏗️ Architecture
-
-```
-messmate/
-├── server/                 # Express + TypeScript Backend
-│   └── src/
-│       ├── config/         # DB, env, passport config
-│       ├── controllers/    # Route handlers
-│       ├── middleware/      # Auth, error, validation, rate limiting
-│       ├── models/         # Mongoose schemas
-│       ├── routes/         # API route definitions
-│       ├── services/       # Business logic layer
-│       ├── socket/         # Socket.IO setup
-│       ├── validators/     # express-validator rules
-│       ├── utils/          # ApiError, ApiResponse, JWT, async handler
-│       ├── constants/      # App constants
-│       ├── types/          # TypeScript interfaces
-│       ├── seed/           # Database seeder
-│       ├── app.ts          # Express app setup
-│       └── server.ts       # Server entry point
-│
-├── client/                 # React + Vite Frontend
-│   └── src/
-│       ├── components/     # UI, layout, and feature components
-│       ├── pages/          # Route pages
-│       ├── context/        # Auth, Theme, Socket providers
-│       ├── hooks/          # Custom hooks
-│       ├── services/api/   # Axios API services
-│       ├── layouts/        # Main, Auth, Admin layouts
-│       ├── routes/         # Router config + guards
-│       ├── types/          # TypeScript types
-│       ├── constants/      # App constants
-│       └── utils/          # Helper functions
-│
-└── README.md
-```
-
----
-
-## 🚀 Quick Start
-
-### Prerequisites
-- Node.js 18+
-- MongoDB (local or Atlas)
-- Git
-
-### 1. Clone & Install
-
-```bash
-git clone https://github.com/yourusername/messmate.git
-cd messmate
-
-# Install backend dependencies
-cd server && npm install
-
-# Install frontend dependencies
-cd ../client && npm install
-```
-
-### 2. Environment Setup
-
-```bash
-# Backend
-cp server/.env.example server/.env
-# Edit server/.env with your MongoDB URI and secrets
-
-# Frontend
-cp client/.env.example client/.env
-```
-
-### 3. Seed Database
-
-```bash
-cd server
-npm run seed
-```
-
-This creates:
-- 1 Admin (admin@messmate.com / Admin@123456)
-- 10 Students (student1@messmate.com / password123)
-- 7 days of reviews, complaints, menu items, and hygiene scores
-
-### 4. Run Development
-
-```bash
-# Terminal 1 - Backend
-cd server && npm run dev
-
-# Terminal 2 - Frontend
-cd client && npm run dev
-```
-
-- Frontend: http://localhost:5173
-- Backend API: http://localhost:5000/api
-- Health check: http://localhost:5000/api/health
-
----
-
-## 🔌 API Endpoints
-
-### Auth
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | `/api/auth/signup` | Register |
-| POST | `/api/auth/login` | Login |
-| POST | `/api/auth/logout` | Logout |
-| GET | `/api/auth/me` | Current user |
-| GET | `/api/auth/google` | Google OAuth |
-
-### Reviews
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | `/api/reviews` | Create review |
-| GET | `/api/reviews` | Get reviews (paginated) |
-| GET | `/api/reviews/today` | Today's reviews |
-| GET | `/api/reviews/stats` | Rating statistics |
-
-### Complaints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | `/api/complaints` | Create complaint |
-| GET | `/api/complaints` | Get complaints |
-| PATCH | `/api/complaints/:id/status` | Update status (admin) |
-| POST | `/api/complaints/:id/upvote` | Toggle upvote |
-
-### Menu
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| GET | `/api/menu` | Get weekly menu |
-| POST | `/api/menu` | Create menu item (admin) |
-| POST | `/api/menu/:id/vote` | Vote on item |
-| GET | `/api/menu/students-choice` | Top voted items |
-
-### Hygiene
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | `/api/hygiene` | Submit score |
-| GET | `/api/hygiene/today` | Today's average |
-| GET | `/api/hygiene/weekly` | Weekly trend |
-
----
-
-## 🚢 Deployment
-
-### Frontend (Vercel)
-```bash
-cd client
-npm run build
-# Deploy dist/ to Vercel
-```
-
-### Backend (Render)
-```bash
-cd server
-npm run build
-# Deploy with start command: node dist/server.js
-```
-
-Set environment variables on both platforms.
-
----
-
-## 🛡️ Security
-
-- Helmet.js HTTP headers
-- Rate limiting (100 req/15min general, 20 req/15min auth)
-- JWT httpOnly secure cookies
-- Input validation (express-validator + Zod)
-- Password hashing (bcrypt, 12 rounds)
-- CORS configuration
-- MongoDB injection prevention
+### ⚡ Technical
+- 🔄 **Real-time Updates** — Socket.IO for live vote & complaint sync
+- 🔐 **JWT Auth** — Bearer token + HttpOnly cookie dual auth
+- 📱 **Responsive** — Works on mobile, tablet, desktop
 
 ---
 
@@ -228,18 +34,122 @@ Set environment variables on both platforms.
 
 | Layer | Technology |
 |-------|-----------|
-| Frontend | React 18, TypeScript, Vite, Tailwind CSS |
-| Backend | Node.js, Express, TypeScript |
-| Database | MongoDB, Mongoose |
-| Auth | JWT, Passport.js, bcrypt |
-| Realtime | Socket.IO |
-| Validation | Zod, express-validator |
-| Charts | Recharts |
-| Animation | Framer Motion |
-| Icons | Lucide React |
+| **Frontend** | React 18, TypeScript, Vite, TailwindCSS |
+| **Backend** | Node.js, Express, TypeScript |
+| **Database** | MongoDB + Mongoose |
+| **Auth** | JWT + bcryptjs |
+| **Real-time** | Socket.IO |
+| **UI** | Framer Motion, Recharts, Lucide Icons |
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+- Node.js 18+
+- MongoDB (local or Atlas)
+- Git
+
+### Installation
+
+```bash
+# 1. Clone the repository
+git clone https://github.com/kartikj01/messmate.git
+cd messmate
+
+# 2. Setup Backend
+cd server
+cp .env.example .env
+# Edit .env with your MongoDB URI and JWT secret
+npm install
+npm run dev
+
+# 3. Setup Frontend (new terminal)
+cd client
+cp .env.example .env
+npm install
+npm run dev
+```
+
+### Environment Variables
+
+**`server/.env`**
+```env
+PORT=5000
+MONGODB_URI=mongodb://127.0.0.1:27017/messmate
+JWT_SECRET=your_jwt_secret_here
+JWT_EXPIRES_IN=7d
+CLIENT_URL=http://localhost:5173
+```
+
+**`client/.env`**
+```env
+VITE_API_URL=http://localhost:5000/api
+VITE_SOCKET_URL=http://localhost:5000
+```
+
+---
+
+## 🔑 Demo Credentials
+
+| Role | Email | Password |
+|------|-------|----------|
+| **Admin** | admin@messmate.com | Admin@123456 |
+| **Student** | student1@messmate.com | password123 |
+
+---
+
+## 📁 Project Structure
+
+```
+messmate/
+├── client/                 # React frontend
+│   └── src/
+│       ├── pages/          # Home, Reviews, Complaints, Menu, Hygiene, Admin
+│       ├── components/     # UI components
+│       ├── context/        # Auth, Theme, Socket contexts
+│       ├── services/api/   # Axios API calls
+│       └── hooks/          # Custom React hooks
+│
+└── server/                 # Express backend
+    └── src/
+        ├── controllers/    # Route handlers
+        ├── models/         # Mongoose models
+        ├── routes/         # API routes
+        ├── middleware/     # Auth, validation, rate limiter
+        ├── services/       # Business logic
+        └── utils/          # JWT, ApiError, ApiResponse
+```
+
+---
+
+## 📡 API Endpoints
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | `/api/auth/signup` | Register new user |
+| POST | `/api/auth/login` | Login |
+| GET | `/api/auth/me` | Get current user |
+| GET | `/api/reviews` | Get all reviews |
+| POST | `/api/reviews` | Submit a review |
+| GET | `/api/complaints` | Get all complaints |
+| POST | `/api/complaints` | File a complaint |
+| PATCH | `/api/complaints/:id/status` | Update status (admin) |
+| GET | `/api/menu` | Get weekly menu |
+| POST | `/api/menu` | Add menu item (admin) |
+| DELETE | `/api/menu/:id` | Remove menu item (admin) |
+| POST | `/api/menu/:id/vote` | Vote on a dish |
+| GET | `/api/hygiene` | Get hygiene scores |
+| POST | `/api/hygiene` | Submit hygiene score |
+
+---
+
+## 👨‍💻 Author
+
+**Kartik Jindal** — [@kartikj01](https://github.com/kartikj01)
 
 ---
 
 ## 📄 License
 
-MIT License — built for learning, portfolios, and placements.
+MIT License — feel free to use this project for learning or personal use.
